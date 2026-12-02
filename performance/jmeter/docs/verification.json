@@ -1,0 +1,119 @@
+{
+  "checked_on": "2026-11-26",
+  "status": "OFFLINE_VERIFIED_NOT_LOAD_EXECUTED",
+  "jmeter_version": "5.6.3",
+  "java_used": "isolated Temurin JRE 17; runtime details in java_runtime.json",
+  "original_source_files_compared": 123,
+  "original_source_files_changed": [],
+  "jmx_files_loaded_by_jmeter": 6,
+  "groovy_scripts_compiled": 3,
+  "synthetic_valid_route_responses_accepted": 6,
+  "synthetic_invalid_route_responses_rejected": 30,
+  "concurrent_unique_numeric_ids_checked": 2000,
+  "health_guard_checks": 2,
+  "summary_checks": 15,
+  "launcher_checks": 6,
+  "bash_syntax": "passed",
+  "python_syntax": "passed",
+  "sample_templates_match_existing_files": true,
+  "http_requests_sent": 0,
+  "simulators_started": false,
+  "product_or_load_tests_run": false,
+  "synthetic_results_location": "Temporary validation folders outside this project; not product results.",
+  "limitations": [
+    "Real JMeter-to-simulator timing and throughput have not been measured.",
+    "CPU/RAM are not automatically captured.",
+    "Proposed targets are not an agreed company SLA.",
+    "Java 25 failed bundled Groovy compilation; isolated Java 17 passed."
+  ],
+  "plain_numeric_thread_settings": true,
+  "saved_gui_settings_and_cli_override_offline_checks": "passed",
+  "higher_load_settings_checked_offline": true,
+  "higher_load_gui_numeric_property_types_checked": true,
+  "configured_phases": {
+    "baseline": [
+      [
+        "baseline",
+        1,
+        1,
+        60
+      ]
+    ],
+    "load": [
+      [
+        "load",
+        100,
+        60,
+        300
+      ]
+    ],
+    "stress": [
+      [
+        "step_1",
+        50,
+        30,
+        120
+      ],
+      [
+        "step_2",
+        100,
+        30,
+        120
+      ],
+      [
+        "step_3",
+        250,
+        30,
+        120
+      ],
+      [
+        "step_4",
+        500,
+        30,
+        120
+      ],
+      [
+        "recovery",
+        50,
+        15,
+        120
+      ]
+    ],
+    "spike": [
+      [
+        "before",
+        25,
+        10,
+        60
+      ],
+      [
+        "spike",
+        500,
+        1,
+        60
+      ],
+      [
+        "recovery",
+        25,
+        10,
+        120
+      ]
+    ],
+    "soak": [
+      [
+        "soak",
+        100,
+        60,
+        900
+      ]
+    ],
+    "mixed": [
+      [
+        "mixed",
+        100,
+        60,
+        300
+      ]
+    ]
+  }
+}

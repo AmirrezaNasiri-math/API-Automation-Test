@@ -1,0 +1,8 @@
+{
+  "test_type": "Offline helper regression, synthetic responses only",
+  "allure_numeric_label_calls_checked": 9,
+  "incorrect_zero_responses_rejected": 19,
+  "nonzero_input_preserved_in_captured_send": true,
+  "HTTP_calls": 0,
+  "simulator_tests_run": false
+}

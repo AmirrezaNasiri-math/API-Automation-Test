@@ -1,0 +1,15 @@
+{
+  "task": "Plain English wording only",
+  "workbook_text_cells_updated": 349,
+  "workbook_layout_styles_formulas_and_run_fields_preserved": true,
+  "plan_pages_checked": 8,
+  "python_files_with_same_actions_and_assert_conditions": 22,
+  "feature_files": 12,
+  "case_ids": 61,
+  "expanded_cases": 312,
+  "feature_tags_and_examples_unchanged": true,
+  "postman_assertions_unchanged": true,
+  "persian_catalog_fields_unchanged": true,
+  "product_tests": "NOT RUN",
+  "source_note": "The existing Traceability Matrix B4 label TP-S0-001 v1.1 was preserved during this wording-only edit. Actual row plan references remain TP-S0-COM-002."
+}

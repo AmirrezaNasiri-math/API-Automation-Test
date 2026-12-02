@@ -1,0 +1,128 @@
+{
+  "baseline": {
+    "id": "PERF-S0-001",
+    "workload": "ba",
+    "kind": "gate",
+    "p95_ms": 500,
+    "max_error_pct": 0,
+    "phases": [
+      [
+        "baseline",
+        1,
+        1,
+        60
+      ]
+    ]
+  },
+  "load": {
+    "id": "PERF-S0-002",
+    "workload": "ba",
+    "kind": "gate",
+    "p95_ms": 1000,
+    "max_error_pct": 1,
+    "phases": [
+      [
+        "load",
+        100,
+        60,
+        300
+      ]
+    ]
+  },
+  "stress": {
+    "id": "PERF-S0-003",
+    "workload": "ba",
+    "kind": "exploratory",
+    "p95_ms": 1000,
+    "max_error_pct": 1,
+    "phases": [
+      [
+        "step_1",
+        50,
+        30,
+        120
+      ],
+      [
+        "step_2",
+        100,
+        30,
+        120
+      ],
+      [
+        "step_3",
+        250,
+        30,
+        120
+      ],
+      [
+        "step_4",
+        500,
+        30,
+        120
+      ],
+      [
+        "recovery",
+        50,
+        15,
+        120
+      ]
+    ]
+  },
+  "spike": {
+    "id": "PERF-S0-004",
+    "workload": "ba",
+    "kind": "exploratory",
+    "p95_ms": 1000,
+    "max_error_pct": 1,
+    "phases": [
+      [
+        "before",
+        25,
+        10,
+        60
+      ],
+      [
+        "spike",
+        500,
+        1,
+        60
+      ],
+      [
+        "recovery",
+        25,
+        10,
+        120
+      ]
+    ]
+  },
+  "soak": {
+    "id": "PERF-S0-005",
+    "workload": "ba",
+    "kind": "gate",
+    "p95_ms": 1000,
+    "max_error_pct": 1,
+    "phases": [
+      [
+        "soak",
+        100,
+        60,
+        900
+      ]
+    ]
+  },
+  "mixed": {
+    "id": "PERF-S0-006",
+    "workload": "mixed",
+    "kind": "gate",
+    "p95_ms": 1000,
+    "max_error_pct": 1,
+    "phases": [
+      [
+        "mixed",
+        100,
+        60,
+        300
+      ]
+    ]
+  }
+}

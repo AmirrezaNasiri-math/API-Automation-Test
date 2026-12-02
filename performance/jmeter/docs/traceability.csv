@@ -1,0 +1,7 @@
+Performance case,Plan,Related functional cases,What performance adds
+PERF-S0-001,baseline.jmx,TC-S0-002-01;TC-S0-002-02,Low-load timing reference with valid BA output
+PERF-S0-002,load.jmx,TC-S0-002-01;TC-S0-002-02;TC-S0-004-01,Concurrent BA correctness and response time
+PERF-S0-003,stress.jmx,TC-S0-002-01,Increasing concurrency and recovery after pressure
+PERF-S0-004,spike.jmx,TC-S0-002-01,Fast load increase and recovery
+PERF-S0-005,soak.jmx,TC-S0-002-01;TC-S0-002-02,Repeated valid orders over a longer local run
+PERF-S0-006,mixed.jmx,TC-S0-002-01;TC-S0-003-01;TC-S0-004-01;TC-S0-010-01;TC-S0-010-02;TC-S0-010-04;TC-S0-011-01;TC-S0-011-03,Concurrent route results and per-order identity checks; generated gift data uses simulator defaults

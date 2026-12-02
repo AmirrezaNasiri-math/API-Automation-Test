@@ -1,0 +1,5 @@
+No Post-response script runs when no HTTP response is received.
+On the isolated port 8085 instance with hang=3s, set Postman request timeout to 1000ms.
+Send valid BA with X-Stub-Mode: TIMEOUT. Observe the request timeout in the Postman UI.
+Do not create an always-passing JavaScript test for this no-response condition.
+The Python case automates the read-timeout assertion.

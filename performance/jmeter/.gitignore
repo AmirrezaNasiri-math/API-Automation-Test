@@ -1,0 +1,5 @@
+results/
+.runtime/
+__pycache__/
+jmeter.log
+*.hprof

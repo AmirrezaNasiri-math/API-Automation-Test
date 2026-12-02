@@ -1,0 +1,31 @@
+{
+  "msisdn": "9350000000",
+  "service": "GenericNormalBolton",
+  "channel": "MYIRANCELLLDCApp",
+  "ipsReferenceId": "888400475052320989",
+  "orderId": "551475052321814",
+  "status": "0",
+  "statusDesc": "SUCCESS",
+  "version": "3.0",
+  "offerCode": "OFFER123",
+  "abPayableAmount": 0,
+  "amountDetails": {
+    "totalAmount": 90000,
+    "discountAmount": 0,
+    "taxAmount": 9000,
+    "totalPaidAmount": 99000,
+    "bankPaidAmount": 99000,
+    "walletPaidAmount": 0,
+    "loanPaidAmount": 0,
+    "mainAccountPaidAmount": 0,
+    "loyaltyPointsAmount": 0,
+    "revertedAmount": 0
+  },
+  "activationDetails": [],
+  "paymentDetails": {
+    "paymentId": "BA",
+    "paymentDesc": "Bank Payment",
+    "paidAmount": 99000,
+    "paymentMembers": []
+  }
+}

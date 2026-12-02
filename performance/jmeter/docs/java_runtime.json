@@ -1,0 +1,8 @@
+{
+  "purpose": "Isolated Java 17 runtime for JMeter only; no global Java changes",
+  "release": "jdk-17.0.21.1+2",
+  "download_url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+  "sha256": "5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009",
+  "checksum_verified": true,
+  "source_metadata": "https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=x64&image_type=jre&os=linux&vendor=eclipse"
+}

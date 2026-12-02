@@ -1,0 +1,31 @@
+{
+  "msisdn": "9350000000",
+  "service": "GenericGiftBoltonMulti",
+  "channel": "MYIRANCELLLDCApp",
+  "ipsReferenceId": "888400475052321500",
+  "orderId": "551475052321900",
+  "status": "0",
+  "statusDesc": "SUCCESS",
+  "version": "3.0",
+  "abPayableAmount": 0,
+  "amountDetails": {
+    "totalAmount": 3260000,
+    "discountAmount": 0,
+    "taxAmount": 0,
+    "totalPaidAmount": 3260000,
+    "bankPaidAmount": 3260000,
+    "walletPaidAmount": 0,
+    "loanPaidAmount": 0,
+    "mainAccountPaidAmount": 0,
+    "loyaltyPointsAmount": 0,
+    "revertedAmount": 0
+  },
+  "activationDetails": [],
+  "paymentDetails": {
+    "paymentId": "BA",
+    "paymentDate": "2026-10-18T12:00:00.000+0330",
+    "paymentDesc": "Bank Payment",
+    "paidAmount": 3260000,
+    "paymentMembers": []
+  }
+}

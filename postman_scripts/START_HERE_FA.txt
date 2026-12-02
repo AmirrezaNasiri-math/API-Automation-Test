@@ -1,0 +1,49 @@
+راهنمای سریع قرار دادن کدها در Postman
+
+۱. Collection شرکت را باز کن. اگر می‌خواهی روی نمونهٔ اصلی تغییر ندهی، یک کپی از آن بگیر.
+
+۲. روی خود Collection کلیک کن.
+   در Scripts > Pre-request، تمام کد فایل collection_pre_request.js را قرار بده.
+   در Scripts > Post-response، تمام کد فایل collection_post_response.js را قرار بده.
+   این دو بخش برای همهٔ درخواست‌های همین Collection مشترک‌اند.
+
+۳. درخواست موردنظر را باز کن.
+   در Request > Scripts > Post-response، تمام کد فایل شناسهٔ همان کیس را قرار بده.
+   مثال: برای TC-S0-002-02، فایل cases/TC-S0-002-02.js را کامل کپی کن.
+   مثال: برای ورودی مثبت ZERO_S، فایل cases/TC-S0-010-06.js را کامل کپی کن.
+   برای ورودی منفی ZERO_S، فایل cases/TC-S0-010-07.js را قرار بده.
+   اسکریپت کیس قبلی را جایگزین کن؛ هر ۶۰ اسکریپت را یکجا در Collection نگذار.
+
+۴. Environment و Headers را آماده کن.
+   baseUrl = http://127.0.0.1:8083
+   fuPath = /com/api/v3/final-update
+   آدرس POST: {{baseUrl}}{{fuPath}}
+   Content-Type: application/json
+   X-Stub-Mode: S یا F یا AB_S یا AB_F یا ZERO_S، مطابق همان کیس
+
+   برای تست‌های احراز هویت، پورت 8084 و اعتبارنامهٔ تنظیم‌شده لازم است:
+   Authorization: Bearer lab-secret
+   X-MID: OM-LAB-MID
+   برای تست‌های حذف این هدرها، Authorization درخواست را No Auth کن و تیک هدر مربوط را بردار.
+   برای تست‌های TIMEOUT، سرور جدا با پورت 8085 و مکث ۳ ثانیه لازم است.
+
+۵. Body > raw > JSON را انتخاب کن و نمونهٔ مربوط را از test_data/samples قرار بده.
+   orderId را "{{order_id}}" و ipsReferenceId را "{{reference_id}}" بگذار.
+   برای تست حذف یا null همین فیلدها، خودت آن‌ها را حذف یا null کن؛ اسکریپت مقدارشان را اصلاح نمی‌کند.
+   Save و سپس Send بزن. نتیجهٔ بررسی‌ها را در Test Results ببین.
+
+مثال ZERO_S:
+   Body نمونهٔ zero-request.json را قرار بده.
+   فقط amountDetails.totalAmount را 1000 کن.
+   X-Stub-Mode را ZERO_S بگذار.
+   کد TC-S0-010-06.js در Post-response همان درخواست باشد.
+   انتظار: HTTP 200، نتیجه S، کد "0"، مبلغ‌های خروجی صفر و abCharged=false.
+   مبلغ 1000 را در ورودی نگه دار؛ خروجی باید آن را به پرداخت واقعی تبدیل نکند.
+   برای منفی، همان فیلد را -1 کن و از TC-S0-010-07.js استفاده کن.
+
+نکته‌ها:
+   هر ردیف Examples یعنی یک ارسال مستقل؛ فایل JS خودش همهٔ ورودی‌ها را پشت‌سرهم ارسال نمی‌کند.
+   اگر یک کیس چند درخواست دارد، ترتیب کاملش در docs/POSTMAN_GUIDE.md آمده است.
+   برای TC-S0-012-01، پاسخی دریافت نمی‌شود تا Post-response اجرا شود؛ فایل txt همان کیس را بخوان.
+   اگر نسخهٔ Postman به‌جای Post-response بخش Tests دارد، کد بررسی پاسخ را همان‌جا بگذار.
+   این فایل‌ها فقط تحویل داده شده‌اند و در برنامهٔ Postman تو وارد نشده‌اند.

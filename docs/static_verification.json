@@ -1,0 +1,18 @@
+{
+  "verification": "Local test-code checks only; no product requests",
+  "python_files": 23,
+  "javascript_files": 63,
+  "allure_step_labels_checked": 74,
+  "steps_with_case_id_comments": 74,
+  "pytest_cases_collected": 312,
+  "product_tests_run": false,
+  "old_allure_result_files": 1248,
+  "offline_regression": {
+    "test_type": "Offline helper regression, synthetic responses only",
+    "allure_numeric_label_calls_checked": 9,
+    "incorrect_zero_responses_rejected": 19,
+    "nonzero_input_preserved_in_captured_send": true,
+    "HTTP_calls": 0,
+    "simulator_tests_run": false
+  }
+}

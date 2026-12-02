@@ -1,0 +1,1563 @@
+{
+  "run_id": "0dc68e990bd80de7",
+  "run_start": 1795716417999,
+  "case_observations": {
+    "TC-S0-001-01": {
+      "EN": "The health endpoint returned UP and the configured Final Update path, and the mode list contained S and F.",
+      "FA": "پاسخ سلامت وضعیت UP و مسیر تنظیم‌شدهٔ Final Update را برگرداند و فهرست حالت‌ها شامل S و F بود."
+    },
+    "TC-S0-001-02": {
+      "EN": "The wrong POST path returned HTTP 404 with error not_found.",
+      "FA": "ارسال POST به مسیر اشتباه، پاسخ HTTP 404 با خطای not_found برگرداند."
+    },
+    "TC-S0-001-03": {
+      "EN": "GET on the Final Update path returned HTTP 404, and the health endpoint remained available.",
+      "FA": "درخواست GET به مسیر Final Update پاسخ HTTP 404 داد و endpoint سلامت همچنان در دسترس بود."
+    },
+    "TC-S0-001-04": {
+      "EN": "Both malformed JSON bodies returned HTTP 400 with bad_request, and the health endpoint remained available.",
+      "FA": "هر دو بدنهٔ JSON خراب پاسخ HTTP 400 با خطای bad_request دادند و endpoint سلامت در دسترس ماند."
+    },
+    "TC-S0-001-05": {
+      "EN": "Every non-object JSON root returned HTTP 400 with error bad_request.",
+      "FA": "همهٔ ورودی‌هایی که ریشهٔ JSON آن‌ها شیء نبود، پاسخ HTTP 400 با خطای bad_request گرفتند."
+    },
+    "TC-S0-002-01": {
+      "EN": "The BA response returned HTTP 200, fulfillmentStatus S, statusCode 0, and the original order and payment values.",
+      "FA": "پاسخ BA شامل HTTP 200، وضعیت S، کد 0 و مقادیر هویتی و پرداخت همان سفارش بود."
+    },
+    "TC-S0-002-02": {
+      "EN": "The response kept the BA payment amount at 99000, the AB payable amount at zero, and abCharged false.",
+      "FA": "مبلغ پرداخت BA در پاسخ 99000 ماند، مبلغ قابل‌پرداخت AB صفر بود و abCharged مقدار false داشت."
+    },
+    "TC-S0-003-01": {
+      "EN": "The BA response returned HTTP 200 with fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ BA دارای HTTP 200، وضعیت F و کد 5001 بود."
+    },
+    "TC-S0-003-02": {
+      "EN": "The zero input status code did not replace the F result, and the response kept the bank payment data.",
+      "FA": "کد وضعیت صفر در ورودی، نتیجهٔ F را عوض نکرد و اطلاعات پرداخت بانکی در پاسخ حفظ شد."
+    },
+    "TC-S0-004-01": {
+      "EN": "S and F responses kept the order, reference and subscriber identity, including the leading zeros in the reference ID.",
+      "FA": "پاسخ‌های S و F هویت سفارش، مرجع و مشترک را حفظ کردند و صفرهای ابتدای شناسهٔ مرجع باقی ماندند."
+    },
+    "TC-S0-004-02": {
+      "EN": "Each response contained its own order values when two different orders were sent in the listed S/F sequences.",
+      "FA": "در توالی‌های S و F، پاسخ هر سفارش شامل مقادیر همان سفارش بود و داده‌های دو سفارش با هم جابه‌جا نشدند."
+    },
+    "TC-S0-004-03": {
+      "EN": "The last-request endpoint contained the latest order body, original channel and sent headers after each send.",
+      "FA": "endpoint آخرین درخواست، پس از هر ارسال بدنهٔ آخرین سفارش، کانال اصلی و هدرهای ارسال‌شده را نگه داشت."
+    },
+    "TC-S0-005-01": {
+      "EN": "Requests with a missing required root field, including the empty object, returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "درخواست‌های فاقد فیلد ضروری در سطح اصلی، از جمله شیء خالی، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-005-02": {
+      "EN": "Requests with null in each required root field returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "درخواست‌هایی که فیلد ضروری سطح اصلی آن‌ها null بود، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-005-03": {
+      "EN": "Empty and whitespace-only required strings returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "رشته‌های ضروریِ خالی یا فقط شامل فاصله، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-005-04": {
+      "EN": "Requests missing each listed nested field returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "درخواست‌های فاقد هر یک از فیلدهای تو‌در‌توی فهرست‌شده، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-005-05": {
+      "EN": "Null values in the listed nested payment and amount fields returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "مقادیر null در فیلدهای تو‌در‌توی مبلغ و پرداخت، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-006-01": {
+      "EN": "The listed incorrect version values returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "مقادیر نامعتبر فهرست‌شده برای نسخه، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-006-02": {
+      "EN": "Numbers, booleans, arrays and objects in identity string fields returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "عدد، مقدار بولی، آرایه و شیء در فیلدهای هویتی رشته‌ای، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-006-03": {
+      "EN": "Non-object values in amountDetails and paymentDetails returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "مقادیر غیرشیء در amountDetails و paymentDetails پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-006-04": {
+      "EN": "The 91 wrong-type amount examples returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "۹۱ مثال با نوع دادهٔ نامعتبر برای مبلغ، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-006-05": {
+      "EN": "Non-array values in the listed array fields returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "مقادیر غیرآرایه در فیلدهای آرایه‌ای فهرست‌شده، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-006-06": {
+      "EN": "The malformed subscriber numbers returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "شماره‌های مشترک با قالب خراب، پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-007-01": {
+      "EN": "Negative values in each listed amountDetails field returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "مقادیر منفی در فیلدهای فهرست‌شدهٔ amountDetails پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-007-02": {
+      "EN": "Negative parent and member paidAmount values returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "مبلغ paidAmount منفی در والد و عضو پرداخت، پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "TC-S0-007-03": {
+      "EN": "The ordinary AB request with a negative abPayableAmount returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "درخواست عادی AB با abPayableAmount منفی، پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "TC-S0-007-04": {
+      "EN": "Zero values in the unused payment components were kept while the BA response contained S and code 0.",
+      "FA": "مقادیر صفرِ اجزای پرداخت استفاده‌نشده حفظ شدند و پاسخ BA دارای وضعیت S و کد 0 بود."
+    },
+    "TC-S0-007-05": {
+      "EN": "The one-unit BA payment returned HTTP 200 with the same amount and zero tax and discount.",
+      "FA": "پرداخت BA با مبلغ یک، پاسخ HTTP 200 با همان مبلغ و مالیات و تخفیف صفر گرفت."
+    },
+    "TC-S0-007-06": {
+      "EN": "The inconsistent totalPaidAmount of 99001 returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "مقدار ناسازگار 99001 برای totalPaidAmount پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "TC-S0-007-07": {
+      "EN": "The request with totalPaidAmount 99000 and bankPaidAmount and paidAmount 98999 returned HTTP 200 with S and code 0.",
+      "FA": "درخواست با totalPaidAmount برابر 99000 و bankPaidAmount و paidAmount برابر 98999، پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "TC-S0-007-08": {
+      "EN": "The request with paidAmount 98999 and bankPaidAmount 99000 returned HTTP 200 with S and code 0.",
+      "FA": "درخواست با paidAmount برابر 98999 و bankPaidAmount برابر 99000، پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "TC-S0-007-09": {
+      "EN": "The response kept the 10^30 bank payment value in the raw JSON, and the health endpoint remained available.",
+      "FA": "مقدار پرداخت بانکی 10^30 در JSON خام پاسخ حفظ شد و endpoint سلامت در دسترس ماند."
+    },
+    "TC-S0-007-10": {
+      "EN": "The response kept the fractional bank payment value 1.25.",
+      "FA": "پاسخ، مقدار اعشاری 1.25 برای پرداخت بانکی را حفظ کرد."
+    },
+    "TC-S0-007-11": {
+      "EN": "The all-zero ordinary BA order returned S in mode S and the normal F result with code 5001 in mode F, rather than an input-validation response.",
+      "FA": "سفارش عادی BA با همهٔ مبالغ صفر، در حالت S وضعیت S و در حالت F نتیجهٔ عادی F با کد 5001 گرفت و پاسخ اعتبارسنجی ورودی برنگشت."
+    },
+    "TC-S0-008-01": {
+      "EN": "The saved default mode was returned by GET and used by the next order when neither a mode header nor a query value was sent.",
+      "FA": "حالت پیش‌فرض ذخیره‌شده با GET خوانده شد و سفارش بعدی بدون هدر و پارامتر حالت، از همان پیش‌فرض استفاده کرد."
+    },
+    "TC-S0-008-02": {
+      "EN": "The F mode header took priority over the S query and S default, and the response contained F with code 5001.",
+      "FA": "هدر حالت F بر query و پیش‌فرض S اولویت داشت و پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "TC-S0-008-03": {
+      "EN": "The F query mode was used when the mode header was absent or empty.",
+      "FA": "وقتی هدر حالت وجود نداشت یا خالی بود، مقدار F در query استفاده شد."
+    },
+    "TC-S0-008-04": {
+      "EN": "Lowercase, query values with spaces, and BA_S/BA_F aliases selected the expected S or F mode.",
+      "FA": "حروف کوچک، مقدار query دارای فاصله و نام‌های BA_S و BA_F حالت مورد انتظار S یا F را انتخاب کردند."
+    },
+    "TC-S0-008-05": {
+      "EN": "UNKNOWN mode in the header or query returned HTTP 400 with bad_request, and the health endpoint remained available.",
+      "FA": "حالت UNKNOWN در هدر یا query پاسخ HTTP 400 با bad_request داد و endpoint سلامت در دسترس ماند."
+    },
+    "TC-S0-008-06": {
+      "EN": "The UNKNOWN default-mode update returned HTTP 400; the stored default remained F and the next order used F.",
+      "FA": "تغییر پیش‌فرض به UNKNOWN پاسخ HTTP 400 گرفت؛ پیش‌فرض ذخیره‌شده F ماند و سفارش بعدی از F استفاده کرد."
+    },
+    "TC-S0-009-01": {
+      "EN": "With authentication disabled, the order without Authorization or X-MID returned HTTP 200 with S and code 0.",
+      "FA": "با احراز هویت خاموش، سفارش بدون Authorization و X-MID پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "TC-S0-009-02": {
+      "EN": "With authentication enabled, the configured token and X-MID produced HTTP 200 with S and code 0.",
+      "FA": "با احراز هویت روشن، توکن و X-MID تنظیم‌شده پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "TC-S0-009-03": {
+      "EN": "Missing and incorrect Authorization values returned HTTP 401 with error unauthorized while X-MID was correct.",
+      "FA": "در نبود Authorization یا با مقدار اشتباه آن، با وجود X-MID درست، پاسخ HTTP 401 با خطای unauthorized برگشت."
+    },
+    "TC-S0-009-04": {
+      "EN": "Missing and incorrect X-MID values returned HTTP 401 with error unauthorized while the token was correct.",
+      "FA": "در نبود X-MID یا با مقدار اشتباه آن، با وجود توکن درست، پاسخ HTTP 401 با خطای unauthorized برگشت."
+    },
+    "TC-S0-009-05": {
+      "EN": "Order B with an incorrect token returned HTTP 401, and the last-request record still contained the previously accepted order A.",
+      "FA": "سفارش B با توکن اشتباه پاسخ HTTP 401 گرفت و رکورد آخرین درخواست همچنان شامل سفارش A قبلی بود."
+    },
+    "TC-S0-010-01": {
+      "EN": "AB_S returned S with code 0, abCharged true, and parent and member paid amounts of 165000.",
+      "FA": "حالت AB_S وضعیت S و کد 0، مقدار true برای abCharged و مبلغ 165000 برای پرداخت والد و عضو برگرداند."
+    },
+    "TC-S0-010-02": {
+      "EN": "AB_F returned F with code 5001, abCharged false, and zero parent and AB-member paid amounts.",
+      "FA": "حالت AB_F وضعیت F و کد 5001، مقدار false برای abCharged و مبلغ صفر برای پرداخت والد و عضو AB برگرداند."
+    },
+    "TC-S0-010-03": {
+      "EN": "The mixed-payment AB_F response kept the bank amount at 1000 while the AB member amount stayed zero.",
+      "FA": "پاسخ AB_F در پرداخت ترکیبی، مبلغ بانکی 1000 را حفظ کرد و مبلغ عضو AB صفر ماند."
+    },
+    "TC-S0-010-04": {
+      "EN": "ZERO_S returned S with code 0, zero payable and paid amounts, and abCharged false.",
+      "FA": "حالت ZERO_S وضعیت S و کد 0، مبلغ قابل‌پرداخت و پرداخت‌شدهٔ صفر و abCharged برابر false برگرداند."
+    },
+    "TC-S0-010-05": {
+      "EN": "The all-zero ordinary AB order returned S in AB_S and the normal F result with code 5001 in AB_F, rather than an input-validation response.",
+      "FA": "سفارش عادی AB با همهٔ مبالغ صفر، در AB_S وضعیت S و در AB_F نتیجهٔ عادی F با کد 5001 گرفت و پاسخ اعتبارسنجی ورودی برنگشت."
+    },
+    "TC-S0-010-06": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "TC-S0-010-07": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "TC-S0-011-01": {
+      "EN": "The Gift sample generated two activation items with the S or F item result and matching parent result for the selected mode.",
+      "FA": "نمونهٔ Gift دو آیتم فعال‌سازی با نتیجهٔ S یا F و نتیجهٔ والد متناسب با حالت انتخاب‌شده تولید کرد."
+    },
+    "TC-S0-011-02": {
+      "EN": "The Gift S response kept the supplied recipient, offer, service and amount values in both activation items.",
+      "FA": "پاسخ Gift در حالت S، مقادیر گیرنده، پیشنهاد، سرویس و مبلغ ارسالی را در هر دو آیتم فعال‌سازی حفظ کرد."
+    },
+    "TC-S0-011-03": {
+      "EN": "The Gift I response contained parent I with code 5002, one S item, one F item, and item reference IDs.",
+      "FA": "پاسخ Gift در حالت I شامل وضعیت والد I با کد 5002، یک آیتم S، یک آیتم F و شناسه‌های مرجع آیتم‌ها بود."
+    },
+    "TC-S0-011-04": {
+      "EN": "With parent offerCode missing or null, the S/F/I responses omitted that parent field and kept the activation items.",
+      "FA": "با نبودن یا null بودن offerCode والد، پاسخ‌های S/F/I آن فیلد والد را حذف کردند و آیتم‌های فعال‌سازی را نگه داشتند."
+    },
+    "TC-S0-011-05": {
+      "EN": "A Gift activation item with amount -1 returned HTTP 200 with parent fulfillmentStatus S and statusCode 0.",
+      "FA": "آیتم فعال‌سازی Gift با مبلغ منفی یک، پاسخ HTTP 200 با وضعیت والد S و کد 0 گرفت."
+    },
+    "TC-S0-011-06": {
+      "EN": "Malformed Gift items and the listed null item fields returned HTTP 200 with parent fulfillmentStatus S and statusCode 0.",
+      "FA": "آیتم‌های خراب Gift و فیلدهای null فهرست‌شده، پاسخ HTTP 200 با وضعیت والد S و کد 0 گرفتند."
+    },
+    "TC-S0-012-01": {
+      "EN": "The client raised ReadTimeout with a one-second read limit before the TIMEOUT server response arrived.",
+      "FA": "کلاینت با محدودیت خواندن یک‌ثانیه‌ای، پیش از رسیدن پاسخ سرور TIMEOUT خطای ReadTimeout گرفت."
+    },
+    "TC-S0-012-02": {
+      "EN": "The separate S order received its own response while the first TIMEOUT request was still waiting; that first request later returned HTTP 504.",
+      "FA": "سفارش جداگانهٔ S هنگامی پاسخ گرفت که درخواست اول TIMEOUT هنوز معلق بود؛ درخواست اول بعداً HTTP 504 برگرداند."
+    },
+    "TC-S0-012-03": {
+      "EN": "The TIMEOUT request returned HTTP 504 with simulated_timeout, and the following S order received its own S response.",
+      "FA": "درخواست TIMEOUT پاسخ HTTP 504 با simulated_timeout برگرداند و سفارش بعدی S پاسخ S مربوط به خودش را گرفت."
+    }
+  },
+  "case_statuses": {
+    "TC-S0-001-01": "passed",
+    "TC-S0-001-02": "passed",
+    "TC-S0-001-03": "passed",
+    "TC-S0-001-04": "passed",
+    "TC-S0-001-05": "passed",
+    "TC-S0-002-01": "passed",
+    "TC-S0-002-02": "passed",
+    "TC-S0-003-01": "passed",
+    "TC-S0-003-02": "passed",
+    "TC-S0-004-01": "passed",
+    "TC-S0-004-02": "passed",
+    "TC-S0-004-03": "passed",
+    "TC-S0-005-01": "failed",
+    "TC-S0-005-02": "failed",
+    "TC-S0-005-03": "failed",
+    "TC-S0-005-04": "failed",
+    "TC-S0-005-05": "failed",
+    "TC-S0-006-01": "failed",
+    "TC-S0-006-02": "failed",
+    "TC-S0-006-03": "failed",
+    "TC-S0-006-04": "failed",
+    "TC-S0-006-05": "failed",
+    "TC-S0-006-06": "failed",
+    "TC-S0-007-01": "failed",
+    "TC-S0-007-02": "failed",
+    "TC-S0-007-03": "failed",
+    "TC-S0-007-04": "passed",
+    "TC-S0-007-05": "passed",
+    "TC-S0-007-06": "failed",
+    "TC-S0-007-07": "failed",
+    "TC-S0-007-08": "failed",
+    "TC-S0-007-09": "passed",
+    "TC-S0-007-10": "passed",
+    "TC-S0-007-11": "failed",
+    "TC-S0-008-01": "passed",
+    "TC-S0-008-02": "passed",
+    "TC-S0-008-03": "passed",
+    "TC-S0-008-04": "passed",
+    "TC-S0-008-05": "passed",
+    "TC-S0-008-06": "passed",
+    "TC-S0-009-01": "passed",
+    "TC-S0-009-02": "passed",
+    "TC-S0-009-03": "passed",
+    "TC-S0-009-04": "passed",
+    "TC-S0-009-05": "passed",
+    "TC-S0-010-01": "passed",
+    "TC-S0-010-02": "passed",
+    "TC-S0-010-03": "passed",
+    "TC-S0-010-04": "passed",
+    "TC-S0-010-05": "failed",
+    "TC-S0-010-06": "passed",
+    "TC-S0-010-07": "passed",
+    "TC-S0-011-01": "passed",
+    "TC-S0-011-02": "passed",
+    "TC-S0-011-03": "passed",
+    "TC-S0-011-04": "passed",
+    "TC-S0-011-05": "failed",
+    "TC-S0-011-06": "failed",
+    "TC-S0-012-01": "passed",
+    "TC-S0-012-02": "passed",
+    "TC-S0-012-03": "passed"
+  },
+  "by_test": {
+    "6da192973dd47a99": {
+      "EN": "The health endpoint returned UP and the configured Final Update path, and the mode list contained S and F.",
+      "FA": "پاسخ سلامت وضعیت UP و مسیر تنظیم‌شدهٔ Final Update را برگرداند و فهرست حالت‌ها شامل S و F بود."
+    },
+    "5e129f0bdf761566": {
+      "EN": "The wrong POST path returned HTTP 404 with error not_found.",
+      "FA": "ارسال POST به مسیر اشتباه، پاسخ HTTP 404 با خطای not_found برگرداند."
+    },
+    "54939caa14cb66fa": {
+      "EN": "GET on the Final Update path returned HTTP 404, and the health endpoint remained available.",
+      "FA": "درخواست GET به مسیر Final Update پاسخ HTTP 404 داد و endpoint سلامت همچنان در دسترس بود."
+    },
+    "6a7edcf0e5ea373b": {
+      "EN": "The request returned HTTP 400 with error bad_request.",
+      "FA": "درخواست پاسخ HTTP 400 با خطای bad_request گرفت."
+    },
+    "7cc98782259252a7": {
+      "EN": "The request returned HTTP 400 with error bad_request.",
+      "FA": "درخواست پاسخ HTTP 400 با خطای bad_request گرفت."
+    },
+    "f9cfbd50f29a938c": {
+      "EN": "The request returned HTTP 400 with error bad_request.",
+      "FA": "درخواست پاسخ HTTP 400 با خطای bad_request گرفت."
+    },
+    "a62cb438d35e220c": {
+      "EN": "The request returned HTTP 400 with error bad_request.",
+      "FA": "درخواست پاسخ HTTP 400 با خطای bad_request گرفت."
+    },
+    "0270daaf39626933": {
+      "EN": "The request returned HTTP 400 with error bad_request.",
+      "FA": "درخواست پاسخ HTTP 400 با خطای bad_request گرفت."
+    },
+    "2218d81fdc85a53a": {
+      "EN": "The request returned HTTP 400 with error bad_request.",
+      "FA": "درخواست پاسخ HTTP 400 با خطای bad_request گرفت."
+    },
+    "c38fb5e67c1f4d18": {
+      "EN": "The request returned HTTP 400 with error bad_request.",
+      "FA": "درخواست پاسخ HTTP 400 با خطای bad_request گرفت."
+    },
+    "5c449fadc2a03a35": {
+      "EN": "The BA response returned HTTP 200, fulfillmentStatus S, statusCode 0, and the original order and payment values.",
+      "FA": "پاسخ BA شامل HTTP 200، وضعیت S، کد 0 و مقادیر هویتی و پرداخت همان سفارش بود."
+    },
+    "e255980a6387a86d": {
+      "EN": "The response kept the BA payment amount at 99000, the AB payable amount at zero, and abCharged false.",
+      "FA": "مبلغ پرداخت BA در پاسخ 99000 ماند، مبلغ قابل‌پرداخت AB صفر بود و abCharged مقدار false داشت."
+    },
+    "c2c1701f57655a4f": {
+      "EN": "The BA response returned HTTP 200 with fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ BA دارای HTTP 200، وضعیت F و کد 5001 بود."
+    },
+    "62942227604c4c26": {
+      "EN": "The zero input status code did not replace the F result, and the response kept the bank payment data.",
+      "FA": "کد وضعیت صفر در ورودی، نتیجهٔ F را عوض نکرد و اطلاعات پرداخت بانکی در پاسخ حفظ شد."
+    },
+    "9168eedcaf6f49ba": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "24e9995d374ce36d": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d4f23b1511ad30fe": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "a8515bf09d4a6f77": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "5efc6e2ae0ccc70d": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "605c23fb117c54d1": {
+      "EN": "The last-request endpoint contained the latest order body, original channel and sent headers after each send.",
+      "FA": "endpoint آخرین درخواست، پس از هر ارسال بدنهٔ آخرین سفارش، کانال اصلی و هدرهای ارسال‌شده را نگه داشت."
+    },
+    "de9ba0e28d34221c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "70a1caf6828f90d9": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "87ffe3bf03935995": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "71af18204c55a443": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d02cca780bae3132": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5027ce96c396c9f6": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "13c5b0e2ec62319e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "723adb254a1513f1": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "70b088c09969cb87": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "eb1895b98db9dd3c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "85b46314af774491": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "4f78813a51ea6244": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "e2aa7a974990f1a6": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "c15594e241fe0b19": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "25a5bd4d05632672": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "552f465b9b4d68cf": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b26fd1e202c9e298": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "2a07eae9ade706e9": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "23bb67270c289b54": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f58707ab6b32d4a4": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ebe10259f351162a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "11a54324b957cdfc": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "143488eac3bda1ea": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "dece4fab7237c427": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8c216429c4bd9a36": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "a33fa1d7b832de82": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d3246c981952337d": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "fbb4352d3d587ba6": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f7b4adee3c938d48": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "33f4cccb9b5851ca": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "bd51ca45816fc960": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8089340120484955": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b07a08d9e14fd08c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "4b762a336d666b8c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "257248156afc9cf0": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "419c3bd078aa2453": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "9670314719c5546e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "24121cd82b65bb3d": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "4e0d9713d53b8432": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "beecd2bfafbe3353": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "3b9983e2d314f1d2": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "704d707f5d96148f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "177adc756e4c0912": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "56aaa57268973e6f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "af270bc9db72937e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "95589170f0ceb2cd": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "11bd9ec8bce3ce02": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "c881ed2f9d55b9c5": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "c0112844983c32dd": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "17569cf60e8835f0": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "3a6669ddfe3f02d2": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "9954cdc892078add": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d08c0d4a9b08cf96": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ab2635af1f47fdb0": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "be88cabea3091e8b": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "95e188630eb18991": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b8af703521bd723a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8c1f47cd978cad8a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "29051a327b9309ce": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "32e3960756f86304": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "e4978f69bfaef978": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f711353b8412ca78": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "99bd30c14c132757": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b5996caeac3fb1bc": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8ef4776c1f0bdda7": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "9698b41ea3ec5f48": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "61c10aa511107508": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "e085c0c544bffdcb": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "c928238b63e72815": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "14ea5165809dfda5": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b8385f626fb06581": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "7a0f76fa432d4f0c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "4ffe9609f679471f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "019d73e18ff27951": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "184255a9e13f5cdf": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "0ba8d18a1ddf4a2c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "4b392ea48110a31f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f29c06d8fe35ce76": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b04e43d92b50f747": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "959f75aaf0bc1033": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "80453ed8deadc4bf": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f141e0a38a12ec15": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "de099c057b7c7b15": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "c7c01d6abdf0a750": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "4cfa31037482cdaf": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "6e0edfd51ee68aae": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "0661fd49ffe3d840": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "59acdbda2ae9ff55": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8623fe93c2d61bdc": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "cdf1c287ef4c7ec2": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "56a4bed938a24e27": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b437f7be44b6a28a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "81e4369d4ca7bb61": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f29c9a2b98d11aa7": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "77c403b480205357": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d4e7bb1c21a1d5ec": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "42dad15d9f19ae2e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d3ced6b01817231a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "6ea00f5370cf385c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5f0713aaa8968b40": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "1aa9ca7371fedc26": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "97d3a4e6a8fe2ca2": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "067623959745dbe3": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ebd7bef2650e826c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "2019ff0904800a0f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "54067289acb045dc": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "da828cc11a98f095": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d45606e772bea704": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ae286586747ed74f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "481e3dcd5bece150": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "9c639cb6d9d02398": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f83ef2ea0abbd3b3": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5d2631136a436f52": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "c97d632b90fa324e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d812dbe99777d273": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "412470e95023286e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5aa1a31d0053b3b4": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8a1f30843b5f4ca9": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b3c396ffbc8c32ad": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f23cc12ceb0c286c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "9705ad0844d86ff9": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8f74fab9c7c9dc61": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "61b68c3154916e0a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ad4ba2166905678b": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "6a63a0cd65b4d807": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "7d0f8e9e6a14efba": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "bd6fd777789dd59e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "0468c88dbd5e5c2e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "00ab490b0d492b85": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f1bd02935e4ee37a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "01022b7a0c66ff51": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "9db85decb590cdac": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "592266b719af9868": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "c33afebc433d8f49": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f34c6afa1e8827c3": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "915e8c6b3d51c6ef": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "141c8a4f8eec9df2": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8030eaa3392dbe1f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "cac0655dbd13c134": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ed09d2831571fd77": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "e6cb3e1868c8310c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5ddd77ec1842bbeb": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "18b007c1be820eae": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b8c5004068fcd1fd": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "945122bc79375508": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "004736e821bc148b": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "bbde9ce9db400d0e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5e341b04650006bc": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "dd41376decf00e2d": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "df5be8e48970c5c8": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "71008c84886c1822": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "e8fa105ad19d36c6": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "92f02bfd3c6183fb": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "3b3391c4d7cabc20": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "2b6ea70069b56387": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f1832abbef45eb35": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5e11a69b0d003fbb": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5840548f5ecf8edf": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "deef9db8c9f87003": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "0df8f47e272f1bc2": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d44b1541519346cd": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "94cefaa76ffd0ef5": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "820298014dbe136b": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "e6dc0078a5520508": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "562bd6b08b916ea3": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b5effc7eec7e7b8d": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "0de77eda49805d6c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "91adcf175615d4b7": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "a8cf6ff398ab77cd": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "db67220d5ce61799": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "90f248bc5bb78203": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "465b2fdf82b63c83": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "1d9a5eb6e12943b2": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "4c60e976a9614022": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "913609760ac63cb1": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "c4f8043ae128db6f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "24597f5443e13b79": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d47f40b90e334f98": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "71b0f96eb2b3530c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5ff05b495ddbb05d": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d9f414ea33b85f5e": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8fdd28301dec8cdf": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "19ba6191b2db0d85": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "4c2d670dd83a5ef5": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "9865c9e2fb676d58": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f05a9320e7638886": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ed4f4eb36778fe27": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d5de9579792a046c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f0e387d1c876b884": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "6f6bec80ebb413be": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8b88c65c78f10dbf": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "69d0d8ddceff6a9c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "aa2008d0a2e7bede": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "9d2906612a4d161c": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "dd455a5d9a2c5fe4": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ad16be9018ff2398": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "4c545ee15ae61e97": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "7dd2f124f6a6faf4": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "a4a99c7aeadd5cc9": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f4e1d244781f3f06": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "eb56468dc5ab0f4d": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "788d371d75446d18": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "cc311366f5ec65a2": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "09877218c0f574a6": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ec5eb2994e6b3d5b": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "c8651d88bc28590f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ebdc6d06c32f31c6": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "f0d1b353dc090df3": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "8c62d1cd0015863a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "de61ab44696653a6": {
+      "EN": "The ordinary AB request with a negative abPayableAmount returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "درخواست عادی AB با abPayableAmount منفی، پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "f0bf2724761d26ef": {
+      "EN": "Zero values in the unused payment components were kept while the BA response contained S and code 0.",
+      "FA": "مقادیر صفرِ اجزای پرداخت استفاده‌نشده حفظ شدند و پاسخ BA دارای وضعیت S و کد 0 بود."
+    },
+    "1e5c4f3e01a58535": {
+      "EN": "The one-unit BA payment returned HTTP 200 with the same amount and zero tax and discount.",
+      "FA": "پرداخت BA با مبلغ یک، پاسخ HTTP 200 با همان مبلغ و مالیات و تخفیف صفر گرفت."
+    },
+    "38e93556876f0a72": {
+      "EN": "The inconsistent totalPaidAmount of 99001 returned HTTP 200 with fulfillmentStatus S and statusCode 0.",
+      "FA": "مقدار ناسازگار 99001 برای totalPaidAmount پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "a63a7aa1123bbc1b": {
+      "EN": "The request with totalPaidAmount 99000 and bankPaidAmount and paidAmount 98999 returned HTTP 200 with S and code 0.",
+      "FA": "درخواست با totalPaidAmount برابر 99000 و bankPaidAmount و paidAmount برابر 98999، پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "a2e4fa7f1cc0913d": {
+      "EN": "The request with paidAmount 98999 and bankPaidAmount 99000 returned HTTP 200 with S and code 0.",
+      "FA": "درخواست با paidAmount برابر 98999 و bankPaidAmount برابر 99000، پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "a9f2364379bce996": {
+      "EN": "The response kept the 10^30 bank payment value in the raw JSON, and the health endpoint remained available.",
+      "FA": "مقدار پرداخت بانکی 10^30 در JSON خام پاسخ حفظ شد و endpoint سلامت در دسترس ماند."
+    },
+    "fad7ad1b679b53d5": {
+      "EN": "The response kept the fractional bank payment value 1.25.",
+      "FA": "پاسخ، مقدار اعشاری 1.25 برای پرداخت بانکی را حفظ کرد."
+    },
+    "233fac82ccfcb96a": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "021bc3e238fdf56a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "37fe20e31671b261": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "459dfb597b7233a0": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "6f49c556b0f3ef51": {
+      "EN": "The F mode header took priority over the S query and S default, and the response contained F with code 5001.",
+      "FA": "هدر حالت F بر query و پیش‌فرض S اولویت داشت و پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "af23f54c01832308": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "d8d9e8b3e7fbffbe": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "a1a880b808286fbc": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "f4247e90be69b7c9": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "227ad05a7428d332": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "442eff2d5a331bad": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "82e7e6216b40e63b": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "92a7367a7b9145f9": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "e07f68e6e229424d": {
+      "EN": "The request returned HTTP 400 with error bad_request.",
+      "FA": "درخواست پاسخ HTTP 400 با خطای bad_request گرفت."
+    },
+    "5e2140e58a2bec91": {
+      "EN": "The request returned HTTP 400 with error bad_request.",
+      "FA": "درخواست پاسخ HTTP 400 با خطای bad_request گرفت."
+    },
+    "9e1f260a7bf5a636": {
+      "EN": "The UNKNOWN default-mode update returned HTTP 400; the stored default remained F and the next order used F.",
+      "FA": "تغییر پیش‌فرض به UNKNOWN پاسخ HTTP 400 گرفت؛ پیش‌فرض ذخیره‌شده F ماند و سفارش بعدی از F استفاده کرد."
+    },
+    "40eacceade63c9ce": {
+      "EN": "With authentication disabled, the order without Authorization or X-MID returned HTTP 200 with S and code 0.",
+      "FA": "با احراز هویت خاموش، سفارش بدون Authorization و X-MID پاسخ HTTP 200 با وضعیت S و کد 0 گرفت."
+    },
+    "8ea65ad0037cae80": {
+      "EN": "With authentication enabled, the configured token and X-MID produced HTTP 200 with S and code 0.",
+      "FA": "با احراز هویت روشن، توکن و X-MID تنظیم‌شده پاسخ HTTP 200 با وضعیت S و کد 0 گرفتند."
+    },
+    "11f0416dbb85c8f0": {
+      "EN": "The request returned HTTP 401 with error unauthorized.",
+      "FA": "درخواست پاسخ HTTP 401 با خطای unauthorized گرفت."
+    },
+    "b38e3c369292dc58": {
+      "EN": "The request returned HTTP 401 with error unauthorized.",
+      "FA": "درخواست پاسخ HTTP 401 با خطای unauthorized گرفت."
+    },
+    "1ce3e3a6845573b2": {
+      "EN": "The request returned HTTP 401 with error unauthorized.",
+      "FA": "درخواست پاسخ HTTP 401 با خطای unauthorized گرفت."
+    },
+    "38fa1708e61701b6": {
+      "EN": "The request returned HTTP 401 with error unauthorized.",
+      "FA": "درخواست پاسخ HTTP 401 با خطای unauthorized گرفت."
+    },
+    "346d5902b7b91344": {
+      "EN": "Order B with an incorrect token returned HTTP 401, and the last-request record still contained the previously accepted order A.",
+      "FA": "سفارش B با توکن اشتباه پاسخ HTTP 401 گرفت و رکورد آخرین درخواست همچنان شامل سفارش A قبلی بود."
+    },
+    "e91b3f34b45fec1f": {
+      "EN": "AB_S returned S with code 0, abCharged true, and parent and member paid amounts of 165000.",
+      "FA": "حالت AB_S وضعیت S و کد 0، مقدار true برای abCharged و مبلغ 165000 برای پرداخت والد و عضو برگرداند."
+    },
+    "965cfe2822ac3b2f": {
+      "EN": "AB_F returned F with code 5001, abCharged false, and zero parent and AB-member paid amounts.",
+      "FA": "حالت AB_F وضعیت F و کد 5001، مقدار false برای abCharged و مبلغ صفر برای پرداخت والد و عضو AB برگرداند."
+    },
+    "6a57b5ca7f22643e": {
+      "EN": "The mixed-payment AB_F response kept the bank amount at 1000 while the AB member amount stayed zero.",
+      "FA": "پاسخ AB_F در پرداخت ترکیبی، مبلغ بانکی 1000 را حفظ کرد و مبلغ عضو AB صفر ماند."
+    },
+    "228754aee6a5eb11": {
+      "EN": "ZERO_S returned S with code 0, zero payable and paid amounts, and abCharged false.",
+      "FA": "حالت ZERO_S وضعیت S و کد 0، مبلغ قابل‌پرداخت و پرداخت‌شدهٔ صفر و abCharged برابر false برگرداند."
+    },
+    "e4a913ce7a0943ce": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "43ba820d435c8464": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "de96a107a8ce6ce1": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "ffff3e7e5f34d0da": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "1de73cd09fb2f5b1": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "4521226e3ad35fd3": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "00854194c3a509c7": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "587b36c0b67ed28b": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "79d9be9a43c03fd0": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "4969f8667f76a22b": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "7fecdcbf0d2af43d": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "007bf51e6fcccd22": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "be49d1f2c4bb6bc0": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "f766f94392e573cf": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "0d238d921d589b87": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "07165c536c7b9102": {
+      "EN": "ZERO_S received positive input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ مثبت ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "7d60134596ff15f1": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "8fa709614663a780": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "73fc85cbb95722e5": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "494c90188ac66193": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "49011c00c99f3075": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "9a3cfabb8dea1115": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "c2f8a71129c643b3": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "eadae5f8641a0d59": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "09c6465e8fec102d": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "62b1b3888e3472d4": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "0cd8f30050a2acd3": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "48fe2e959559d88d": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "f060f9e179ddea0a": {
+      "EN": "ZERO_S received negative input amounts and returned zero payable, parent and member paid amounts with abCharged false.",
+      "FA": "حالت ZERO_S مبالغ منفی ورودی را دریافت کرد و مبلغ قابل‌پرداخت و پرداخت والد و عضو را صفر و abCharged را false برگرداند."
+    },
+    "ab1e8637ade4dfa4": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "bece44f5f0105cc7": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "0a41c4299ff41a32": {
+      "EN": "The Gift S response kept the supplied recipient, offer, service and amount values in both activation items.",
+      "FA": "پاسخ Gift در حالت S، مقادیر گیرنده، پیشنهاد، سرویس و مبلغ ارسالی را در هر دو آیتم فعال‌سازی حفظ کرد."
+    },
+    "f87a0a5ec0a81d91": {
+      "EN": "The Gift I response contained parent I with code 5002, one S item, one F item, and item reference IDs.",
+      "FA": "پاسخ Gift در حالت I شامل وضعیت والد I با کد 5002، یک آیتم S، یک آیتم F و شناسه‌های مرجع آیتم‌ها بود."
+    },
+    "0fa316bcd32f2038": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "727943bf68db05cc": {
+      "EN": "The response returned fulfillmentStatus I and statusCode 5002.",
+      "FA": "پاسخ دارای وضعیت I و کد 5002 بود."
+    },
+    "9b3e909c006bc033": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "6b29ad3635db03cb": {
+      "EN": "The response returned fulfillmentStatus F and statusCode 5001.",
+      "FA": "پاسخ دارای وضعیت F و کد 5001 بود."
+    },
+    "052428d316ef0d88": {
+      "EN": "The response returned fulfillmentStatus I and statusCode 5002.",
+      "FA": "پاسخ دارای وضعیت I و کد 5002 بود."
+    },
+    "64c8753ddb04984a": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d70185782eaf531b": {
+      "EN": "A Gift activation item with amount -1 returned HTTP 200 with parent fulfillmentStatus S and statusCode 0.",
+      "FA": "آیتم فعال‌سازی Gift با مبلغ منفی یک، پاسخ HTTP 200 با وضعیت والد S و کد 0 گرفت."
+    },
+    "75b4236e92282e2f": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "5bbabbc34e5dab09": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "d4189f6261f70b49": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "3dd369e6d7eb9b59": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "b6fd107fdb7e6df7": {
+      "EN": "The response returned fulfillmentStatus S and statusCode 0.",
+      "FA": "پاسخ دارای وضعیت S و کد 0 بود."
+    },
+    "ac38a98d6e6ee8cb": {
+      "EN": "The client raised ReadTimeout with a one-second read limit before the TIMEOUT server response arrived.",
+      "FA": "کلاینت با محدودیت خواندن یک‌ثانیه‌ای، پیش از رسیدن پاسخ سرور TIMEOUT خطای ReadTimeout گرفت."
+    },
+    "85ed3827dead9d91": {
+      "EN": "The separate S order received its own response while the first TIMEOUT request was still waiting; that first request later returned HTTP 504.",
+      "FA": "سفارش جداگانهٔ S هنگامی پاسخ گرفت که درخواست اول TIMEOUT هنوز معلق بود؛ درخواست اول بعداً HTTP 504 برگرداند."
+    },
+    "cb776582f522b672": {
+      "EN": "The TIMEOUT request returned HTTP 504 with simulated_timeout, and the following S order received its own S response.",
+      "FA": "درخواست TIMEOUT پاسخ HTTP 504 با simulated_timeout برگرداند و سفارش بعدی S پاسخ S مربوط به خودش را گرفت."
+    }
+  }
+}

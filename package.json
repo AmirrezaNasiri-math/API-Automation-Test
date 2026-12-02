@@ -1,0 +1,18 @@
+{
+  "name": "slice0_automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "python -m pytest",
+    "test:smoke": "python -m pytest -m smoke",
+    "report": "allure generate allure-results",
+    "report:open": "allure open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "allure": "^3.33.0"
+  }
+}

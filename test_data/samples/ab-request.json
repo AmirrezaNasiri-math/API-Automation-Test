@@ -1,0 +1,37 @@
+{
+  "msisdn": "9350000000",
+  "service": "GenericNormalBolton",
+  "channel": "MYIRANCELLLDCApp",
+  "ipsReferenceId": "888400475052320989",
+  "orderId": "ORD-AB-100245",
+  "status": "0",
+  "statusDesc": "SUCCESS",
+  "version": "3.0",
+  "offerCode": "PO1969OEB",
+  "abPayableAmount": 165000,
+  "amountDetails": {
+    "totalAmount": 150000,
+    "discountAmount": 0,
+    "taxAmount": 15000,
+    "totalPaidAmount": 165000,
+    "bankPaidAmount": 0,
+    "walletPaidAmount": 0,
+    "loanPaidAmount": 0,
+    "mainAccountPaidAmount": 0,
+    "loyaltyPointsAmount": 0,
+    "revertedAmount": 0
+  },
+  "activationDetails": [],
+  "paymentDetails": {
+    "paymentId": "AB",
+    "paymentDesc": "Account Balance",
+    "paidAmount": 0,
+    "paymentMembers": [
+      {
+        "paymentId": "AB",
+        "paymentDesc": "Account Balance",
+        "paidAmount": 0
+      }
+    ]
+  }
+}
